@@ -1,0 +1,5 @@
+backend/config.secure.php
+backend/old/
+ftp-simple.json
+.vscode/
+sftp.json

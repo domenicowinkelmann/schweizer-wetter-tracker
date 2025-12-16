@@ -1,0 +1,22 @@
+FYI: Obwohl es möglich gewesen wäre, alle Wetterdaten in einer einzigen Tabelle mit einem zusätzlichen Attribut (z. B. „city_name“) zu speichern, haben wir uns dafür entschieden, die Daten auf mehrere Tabellen – jeweils eine pro Stadt – aufzuteilen. Dadurch war es beim gemeinsamen Entwickeln und Testen deutlich einfacher, einzelne Städte separat zu befüllen oder vollständig zu leeren, ohne die Daten der übrigen Städte zu beeinflussen. Diese Trennung hat uns in der frühen Phase mehr Übersicht verschafft und Experimente mit dem Datenmodell erleichtert.
+
+CREATE TABLE zurich (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ts DATETIME NOT NULL,
+    is_daily TINYINT(1) NOT NULL,
+    temperature DECIMAL(4,1) NULL,
+    precipitation DECIMAL(4,1) NULL,
+    weather_code INT NULL,
+    weather_desc VARCHAR(100) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                 ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_ts_type (ts, is_daily)
+);
+
+CREATE TABLE geneva  LIKE zurich;
+CREATE TABLE basel   LIKE zurich;
+CREATE TABLE bern    LIKE zurich;
+CREATE TABLE lucerne LIKE zurich;
+CREATE TABLE chur    LIKE zurich;
+CREATE TABLE stgallen LIKE zurich;
